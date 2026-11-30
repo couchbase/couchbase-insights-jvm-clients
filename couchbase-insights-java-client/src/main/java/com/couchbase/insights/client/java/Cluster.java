@@ -19,6 +19,7 @@ package com.couchbase.insights.client.java;
 import com.couchbase.insights.client.java.internal.Certificates;
 import com.couchbase.insights.client.java.internal.RawQueryMetadata;
 import com.couchbase.insights.client.java.internal.utils.BuilderPropertySetter;
+import com.couchbase.insights.client.java.internal.utils.Slf4jHelper;
 import com.couchbase.insights.client.java.internal.utils.UserAgentBuilder;
 import com.couchbase.insights.client.java.internal.utils.VersionAndGitHash;
 import okhttp3.HttpUrl;
@@ -36,6 +37,10 @@ import static com.couchbase.insights.client.java.internal.utils.lang.CbCollectio
 import static java.util.Objects.requireNonNull;
 
 public class Cluster implements Queryable, Closeable {
+  static {
+    Slf4jHelper.warnIfMissingSlf4jProvider();
+  }
+
   private static final Logger log = LoggerFactory.getLogger(Cluster.class);
 
   private static final String SDK_VERSION = VersionAndGitHash.from(Cluster.class).version();
